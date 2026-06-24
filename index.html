@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Quick Fire Trivia</title>
+        <link rel="stylesheet" href="styles.css" />
+        <script src="script.js" defer></script>
+    </head>
+
+    <body>
+        <main id="game">
+            <header>
+                <h1 id="game-title">Quick Fire Trivia</h1>
+                <div id="score-display">Score: <span id="score">0</span></div>
+            </header>
+
+            <section id="question-card">
+                <p id="question-number"></p>
+                <h2 id="question-text"></h2>
+
+                <ul id="answer-list">
+                    <li><button class="answer-btn" type="button"></button></li>
+                    <li><button class="answer-btn" type="button"></button></li>
+                    <li><button class="answer-btn" type="button"></button></li>
+                    <li><button class="answer-btn" type="button"></button></li>
+                </ul>
+                <button id="next-btn" class="hidden" type="button">
+                    Next Question ->
+                </button>
+            </section>
+
+            <section id="end-screen" class="hidden"></section>
+        </main>
+    </body>
+</html>

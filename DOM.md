@@ -50,26 +50,26 @@ Your page needs:
 
 ```html
 <header>
-  <h1 id="game-title">Quick Fire Trivia</h1>
-  <div id="score-display">Score: <span id="score">0</span></div>
+    <h1 id="game-title">Quick Fire Trivia</h1>
+    <div id="score-display">Score: <span id="score">0</span></div>
 </header>
 ```
 
 - A `<section id="question-card">` containing:
-  - A `<p id="question-number">Question 1 of 5</p>`
-  - A `<h2 id="question-text">Who invented the World Wide Web?</h2>`
-  - A `<ul id="answer-list">` with **four** `<li>` items, each wrapping a button:
+    - A `<p id="question-number">Question 1 of 5</p>`
+    - A `<h2 id="question-text">Who invented the World Wide Web?</h2>`
+    - A `<ul id="answer-list">` with **four** `<li>` items, each wrapping a button:
 
 ```html
 <ul id="answer-list">
-  <li><button class="answer-btn">Tim Berners-Lee</button></li>
-  <li><button class="answer-btn">Bill Gates</button></li>
-  <li><button class="answer-btn">Linus Torvalds</button></li>
-  <li><button class="answer-btn">Ada Lovelace</button></li>
+    <li><button class="answer-btn">Tim Berners-Lee</button></li>
+    <li><button class="answer-btn">Bill Gates</button></li>
+    <li><button class="answer-btn">Linus Torvalds</button></li>
+    <li><button class="answer-btn">Ada Lovelace</button></li>
 </ul>
 ```
 
-  - A `<button id="next-btn" class="hidden">Next Question →</button>`
+- A `<button id="next-btn" class="hidden">Next Question →</button>`
 
 - An empty `<section id="end-screen" class="hidden">` below the question card — JavaScript fills this in at the end and removes the `hidden` class when the game is over
 
@@ -87,33 +87,33 @@ Make it look like a real game. At minimum:
 ```css
 /* Applied to the button the player clicked — correct answer */
 .correct {
-  background-color: #4caf50;
-  color: white;
-  border-color: #388e3c;
+    background-color: #4caf50;
+    color: white;
+    border-color: #388e3c;
 }
 
 /* Applied to the button the player clicked — wrong answer */
 .wrong {
-  background-color: #e53935;
-  color: white;
-  border-color: #c62828;
+    background-color: #e53935;
+    color: white;
+    border-color: #c62828;
 }
 
 /* Applied to all answer buttons after a choice is made */
 .disabled {
-  opacity: 0.5;
-  pointer-events: none;
-  cursor: default;
+    opacity: 0.5;
+    pointer-events: none;
+    cursor: default;
 }
 
 /* Applied to #question-card after an answer is locked in */
 .answered {
-  border-left: 4px solid #90a4ae;
+    border-left: 4px solid #90a4ae;
 }
 
 /* Hides an element — used on next-btn and end-screen initially */
 .hidden {
-  display: none;
+    display: none;
 }
 ```
 
@@ -124,6 +124,7 @@ Make it look like a real game. At minimum:
 **Checkpoint — open the page in the browser.** You should see your game title, a score of 0, one question with four answer buttons, and no "Next Question" button. Clicking anything does nothing. That's exactly right.
 
 **Commit your work:**
+
 ```
 git add .
 git commit -m "phase 0: HTML and CSS shell for trivia game"
@@ -136,8 +137,8 @@ git commit -m "phase 0: HTML and CSS shell for trivia game"
 Open `script.js`. Your first job is to give JavaScript handles to the elements it'll need. The first two are done for you — follow the same pattern for the rest:
 
 ```js
-const gameTitle = document.getElementById("game-title")
-const scoreDisplay = document.getElementById("score")
+const gameTitle = document.getElementById("game-title");
+const scoreDisplay = document.getElementById("score");
 // select #question-number  → store in questionNumber
 // select #question-text    → store in questionText
 // select #question-card    → store in questionCard
@@ -149,7 +150,7 @@ const scoreDisplay = document.getElementById("score")
 Now select the answer buttons two different ways. The first one is done — write the second yourself:
 
 ```js
-const answerBtnsCollection = document.getElementsByClassName("answer-btn")
+const answerBtnsCollection = document.getElementsByClassName("answer-btn");
 // select ".answer-btn" using querySelectorAll → store in answerBtnsNodeList
 ```
 
@@ -158,16 +159,16 @@ Log all of them to the console and open DevTools. Expand both `answerBtnsCollect
 Then test this directly in the console:
 
 ```js
-answerBtnsCollection.map    // → undefined
-answerBtnsNodeList.forEach  // → ƒ forEach() { [native code] }
+answerBtnsCollection.map; // → undefined
+answerBtnsNodeList.forEach; // → ƒ forEach() { [native code] }
 ```
 
 `getElementsByClassName` returns an **HTMLCollection** — it has no `.map()`, no `.filter()`, no array methods at all. `querySelectorAll` returns a **NodeList** — it has `.forEach()`, but still no `.map()` or `.filter()`. To get a real array from either one, convert it:
 
 ```js
-const btnsArray = Array.from(answerBtnsNodeList)
+const btnsArray = Array.from(answerBtnsNodeList);
 // or
-const btnsArray2 = [...answerBtnsNodeList]
+const btnsArray2 = [...answerBtnsNodeList];
 ```
 
 Fill in this comment in your code before moving on:
@@ -181,6 +182,7 @@ Fill in this comment in your code before moving on:
 Going forward, use `answerBtnsNodeList` — it's the one with `.forEach()`. You can ignore `answerBtnsCollection` from here on out; it was just there to show you the difference.
 
 **Commit your work:**
+
 ```
 git add .
 git commit -m "phase 1: select DOM elements, observe HTMLCollection vs NodeList"
@@ -195,18 +197,21 @@ JavaScript will now visually change the static page. No clicks yet — just read
 Add the following to `script.js` below your selections. After each change, save and refresh the browser to see it take effect.
 
 **Update the title:**
+
 ```js
-gameTitle.textContent = "⚡ Quick Fire Trivia"
+gameTitle.textContent = "⚡ Quick Fire Trivia";
 ```
 
 **Read the current question text and log it:**
+
 ```js
-console.log("First question:", questionText.textContent)
+console.log("First question:", questionText.textContent);
 ```
 
 **Change the question number label to uppercase:**
+
 ```js
-questionNumber.textContent = questionNumber.textContent.toUpperCase()
+questionNumber.textContent = questionNumber.textContent.toUpperCase();
 ```
 
 **Walk the tree — no new selectors:**
@@ -214,28 +219,30 @@ questionNumber.textContent = questionNumber.textContent.toUpperCase()
 Starting from the first answer button, navigate to its parent and back:
 
 ```js
-const firstBtn = answerBtnsNodeList[0]
-const firstLi = firstBtn.parentElement
+const firstBtn = answerBtnsNodeList[0];
+const firstLi = firstBtn.parentElement;
 
-console.log("The first button:", firstBtn)
-console.log("Its parent <li>:", firstLi)
-console.log("The <ul> that holds all buttons:", firstLi.parentElement)
+console.log("The first button:", firstBtn);
+console.log("Its parent <li>:", firstLi);
+console.log("The <ul> that holds all buttons:", firstLi.parentElement);
 ```
 
 You reached `#answer-list` without ever writing `document.getElementById("answer-list")` again. That's traversal.
 
 **Toggle a class on the question card:**
+
 ```js
-questionCard.classList.add("answered")
+questionCard.classList.add("answered");
 // Look at the browser — does the card look different?
 
-questionCard.classList.remove("answered")
+questionCard.classList.remove("answered");
 // Back to normal
 ```
 
 `classList.add`, `classList.remove`, and `classList.toggle` are how JavaScript applies and removes visual state without ever touching a style directly.
 
 **Commit your work:**
+
 ```
 git add .
 git commit -m "phase 2: read and modify DOM content, classes, and traverse the tree"
@@ -251,46 +258,41 @@ At the top of `script.js` — above everything else — add a `questions` array.
 
 ```js
 const questions = [
-  {
-    text: "Who invented the World Wide Web?",
-    answers: [
-      "Tim Berners-Lee",
-      "Bill Gates",
-      "Linus Torvalds",
-      "Ada Lovelace"
-    ],
-    correct: 0  // index of the correct answer in the answers array
-  },
-  // ...four more
-]
+    {
+        text: "Who invented the World Wide Web?",
+        answers: [
+            "Tim Berners-Lee",
+            "Bill Gates",
+            "Linus Torvalds",
+            "Ada Lovelace",
+        ],
+        correct: 0, // index of the correct answer in the answers array
+    },
+    // ...four more
+];
 ```
 
 Also add two variables to keep track of where the player is in the game:
 
 ```js
-let currentIndex = 0
-let score = 0
+let currentIndex = 0;
+let score = 0;
 ```
 
 Now write a function called `loadQuestion(index)` that takes an index and updates the DOM to show that question. The skeleton below is your guide — replace each comment with real code:
 
 ```js
 function loadQuestion(index) {
-  // 1. Get the current question object out of the questions array using index
-
-  // 2. Update questionNumber.textContent — should read "Question X of Y"
-  //    hint: use index + 1 for the display number, questions.length for the total
-
-  // 3. Update questionText.textContent with the question's text
-
-  // 4. Loop over the four answer buttons and for each one:
-  //    - Set its textContent to the matching answer from the question object
-  //    - Reset its className back to "answer-btn" to clear any leftover .correct / .wrong / .disabled
-  //    hint: convert answerBtnsNodeList to a real array first, then use forEach
-
-  // 5. Hide the next button
-
-  // 6. Remove the "answered" class from questionCard
+    // 1. Get the current question object out of the questions array using index
+    // 2. Update questionNumber.textContent — should read "Question X of Y"
+    //    hint: use index + 1 for the display number, questions.length for the total
+    // 3. Update questionText.textContent with the question's text
+    // 4. Loop over the four answer buttons and for each one:
+    //    - Set its textContent to the matching answer from the question object
+    //    - Reset its className back to "answer-btn" to clear any leftover .correct / .wrong / .disabled
+    //    hint: convert answerBtnsNodeList to a real array first, then use forEach
+    // 5. Hide the next button
+    // 6. Remove the "answered" class from questionCard
 }
 ```
 
@@ -299,6 +301,7 @@ Call it at the bottom of the file: `loadQuestion(0)`
 **Refresh the browser.** The placeholder question you typed in the HTML is gone — `loadQuestion` just updated the DOM elements directly with the first question's content.
 
 **Commit your work:**
+
 ```
 git add .
 git commit -m "phase 3: question data model and loadQuestion render function"
@@ -316,25 +319,20 @@ Every DOM element has a `tagName` property that tells you what kind of element i
 
 ```js
 answerList.addEventListener("click", (event) => {
-  // 1. If the click was not on a BUTTON element, return early and do nothing
-  //    hint: check event.target.tagName — it will be the string "BUTTON" if a button was clicked
-
-  // 2. Store the clicked button and figure out which index it is in the list
-  //    hint: convert answerBtnsNodeList to an array and use .indexOf(event.target)
-
-  // 3. Get the correct answer index from the current question in the data array
-
-  // 4. Compare: did the player pick the right one?
-  //    - If correct: add the "correct" class to the clicked button, increment score,
-  //      and update scoreDisplay.textContent
-  //    - If wrong: add the "wrong" class to the clicked button,
-  //      and add "correct" to the button at the correct index to reveal it
-
-  // 5. Disable all four answer buttons so the player can't change their answer
-  //    hint: convert to a real array and use forEach to add "disabled" to each
-
-  // 6. Add "answered" to questionCard and remove "hidden" from nextBtn
-})
+    // 1. If the click was not on a BUTTON element, return early and do nothing
+    //    hint: check event.target.tagName — it will be the string "BUTTON" if a button was clicked
+    // 2. Store the clicked button and figure out which index it is in the list
+    //    hint: convert answerBtnsNodeList to an array and use .indexOf(event.target)
+    // 3. Get the correct answer index from the current question in the data array
+    // 4. Compare: did the player pick the right one?
+    //    - If correct: add the "correct" class to the clicked button, increment score,
+    //      and update scoreDisplay.textContent
+    //    - If wrong: add the "wrong" class to the clicked button,
+    //      and add "correct" to the button at the correct index to reveal it
+    // 5. Disable all four answer buttons so the player can't change their answer
+    //    hint: convert to a real array and use forEach to add "disabled" to each
+    // 6. Add "answered" to questionCard and remove "hidden" from nextBtn
+});
 ```
 
 **In the browser:** Click an answer. It should flash green or red, the correct answer highlights, all buttons go dim, and "Next Question" appears.
@@ -345,14 +343,15 @@ Add this comment to your code:
 
 ```js
 // Why does clicking a button inside #answer-list trigger this listener?
-// Answer: 
+// Answer:
 //
 // What is the difference between event.target and event.currentTarget here?
-// event.target  → 
-// event.currentTarget → 
+// event.target  →
+// event.currentTarget →
 ```
 
 **Commit your work:**
+
 ```
 git add .
 git commit -m "phase 4: event delegation on answer list, score tracking"
@@ -366,35 +365,28 @@ Wire up the "Next Question" button:
 
 ```js
 nextBtn.addEventListener("click", () => {
-  // 1. Increment currentIndex
-
-  // 2. If there are more questions left (currentIndex < questions.length):
-  //    - Call loadQuestion with the updated index
-
-  // 3. Otherwise the game is over — call showEndScreen()
-})
+    // 1. Increment currentIndex
+    // 2. If there are more questions left (currentIndex < questions.length):
+    //    - Call loadQuestion with the updated index
+    // 3. Otherwise the game is over — call showEndScreen()
+});
 ```
 
 Now write `showEndScreen()`. This function builds the entire end screen **dynamically from JavaScript** — do not edit the HTML for this step. Use `document.createElement` for every element:
 
 ```js
 function showEndScreen() {
-  // 1. Hide the question card
-
-  // 2. Show the end screen (it started with class="hidden" — remove that now)
-
-  // 3. Create an <h2> and set its textContent to show the final score
-  //    e.g. "You scored 3 out of 5"
-  //    hint: use the score and questions.length variables
-
-  // 4. Create a <p> for an encouragement message
-  //    Write a conditional with at least two different messages
-  //    (e.g. one for a perfect score, one for passing, one for failing)
-
-  // 5. Create a <button>, set its id to "restart-btn" and its textContent to "Play Again"
-
-  // 6. Append all three elements to endScreen
-  //    note: createElement builds the node in memory — appendChild is what puts it on the page
+    // 1. Hide the question card
+    // 2. Show the end screen (it started with class="hidden" — remove that now)
+    // 3. Create an <h2> and set its textContent to show the final score
+    //    e.g. "You scored 3 out of 5"
+    //    hint: use the score and questions.length variables
+    // 4. Create a <p> for an encouragement message
+    //    Write a conditional with at least two different messages
+    //    (e.g. one for a perfect score, one for passing, one for failing)
+    // 5. Create a <button>, set its id to "restart-btn" and its textContent to "Play Again"
+    // 6. Append all three elements to endScreen
+    //    note: createElement builds the node in memory — appendChild is what puts it on the page
 }
 ```
 
@@ -403,6 +395,7 @@ function showEndScreen() {
 `document.createElement` creates a node that exists in memory but isn't on the page yet. `appendChild` puts it in the tree. Until you call `appendChild`, the element is invisible.
 
 **Commit your work:**
+
 ```
 git add .
 git commit -m "phase 5: next question flow and dynamic end screen with createElement"
@@ -416,20 +409,16 @@ The restart button was created by JavaScript — it didn't exist when the page l
 
 ```js
 endScreen.addEventListener("click", (event) => {
-  // 1. Return early if the clicked element is not the restart button
-  //    hint: check event.target.id
-  //    think: why can't we just do document.getElementById("restart-btn") at the top of the file?
-
-  // 2. Reset both state variables (score and currentIndex) to 0
-  //    - Also update scoreDisplay.textContent so the header reflects the reset
-
-  // 3. Clear everything showEndScreen built
-  //    hint: setting endScreen.innerHTML to "" removes all child elements at once
-
-  // 4. Bring the question card back
-
-  // 5. Load the first question
-})
+    // 1. Return early if the clicked element is not the restart button
+    //    hint: check event.target.id
+    //    think: why can't we just do document.getElementById("restart-btn") at the top of the file?
+    // 2. Reset both state variables (score and currentIndex) to 0
+    //    - Also update scoreDisplay.textContent so the header reflects the reset
+    // 3. Clear everything showEndScreen built
+    //    hint: setting endScreen.innerHTML to "" removes all child elements at once
+    // 4. Bring the question card back
+    // 5. Load the first question
+});
 ```
 
 `endScreen.innerHTML = ""` is the fast way to remove all child elements at once. You're clearing the DOM nodes that `showEndScreen` created.
@@ -437,6 +426,7 @@ endScreen.addEventListener("click", (event) => {
 **In the browser:** Finish the game, click "Play Again." Score resets, question resets, the game is fresh.
 
 **Commit your work:**
+
 ```
 git add .
 git commit -m "phase 6: restart via event delegation on end screen"
